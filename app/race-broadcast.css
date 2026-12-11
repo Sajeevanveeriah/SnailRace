@@ -1842,11 +1842,12 @@
 .side-broadcast.race-motion-reduced .side-progress-fill { transition: none; }
 
 /* The count to the off: a big digit on a dark plate, each one held until the next. */
-.side-countdown { position: absolute; inset: 0; z-index: 15; display: grid; place-items: center; pointer-events: none; animation: side-fade-in 0.25s ease-out both; }
-.side-countdown-digit { display: grid; place-items: center; min-width: calc(var(--u) * 17); height: calc(var(--u) * 17); padding: 0 calc(var(--u) * 2.2); box-sizing: border-box; border: calc(var(--u) * 0.5) solid #ffd23f; border-radius: calc(var(--u) * 2.4); background: rgb(22 12 16 / 0.9); color: #fff; font: 900 calc(var(--u) * 12)/1 'Arial Black', Arial, sans-serif; letter-spacing: -0.02em; box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 4) rgb(0 0 0 / 0.5); animation: side-count-pop 0.28s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
-.side-countdown-go .side-countdown-digit { border-color: #fff; background: #1f9d55; }
-.side-countdown-leaving { animation: side-fade-out 0.42s ease-in both; }
-@keyframes side-count-pop { from { transform: scale(1.25); opacity: 0.5; } to { transform: scale(1); opacity: 1; } }
+.side-countdown { position: absolute; inset: 0; z-index: 15; display: grid; place-items: center; pointer-events: none; }
+.side-countdown-digit { display: grid; place-items: center; min-width: calc(var(--u) * 17); height: calc(var(--u) * 17); padding: 0 calc(var(--u) * 2.2); box-sizing: border-box; border: calc(var(--u) * 0.5) solid #ffd23f; border-radius: calc(var(--u) * 2.4); background: #160c10; color: #fff; font: 900 calc(var(--u) * 12)/1 'Arial Black', Arial, sans-serif; letter-spacing: -0.02em; box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 4) rgb(0 0 0 / 0.5); animation: side-count-pop 0.28s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.side-countdown-go .side-countdown-digit { border-color: #fff; background: #16733d; }
+.side-countdown-leaving { animation: side-count-away 0.42s ease-in both; }
+@keyframes side-count-pop { from { transform: scale(1.25); } to { transform: scale(1); } }
+@keyframes side-count-away { to { transform: scale(0.75); visibility: hidden; } }
 .side-broadcast.race-motion-reduced .side-countdown,
 .side-broadcast.race-motion-reduced .side-countdown-digit { animation: none; }
 

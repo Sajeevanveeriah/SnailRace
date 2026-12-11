@@ -419,12 +419,15 @@ The detailed volunteer script is
 
 ## Development and checks
 
+Use the committed lockfile with Node.js 22, as in CI, or Node.js 24 LTS.
+
 ```bash
 npm ci
 npm run dev
 npm run typecheck
 npm run lint
 npm test
+npm run test:cloudflare
 npm run build
 npm run test:e2e
 ```

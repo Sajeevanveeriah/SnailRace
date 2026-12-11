@@ -411,6 +411,9 @@ test('reduced motion disables decorative race and surprise animation', async ({
   await setSprintRace(page);
   await advanceToRace(page);
   await page.getByRole('button', { name: /Start race/i }).click();
+  const countdown = page.locator('.side-countdown-digit');
+  await expect(countdown).toBeVisible();
+  await expect(countdown).toHaveCSS('animation-name', 'none');
   await expect(page.locator('.tv.racing')).toBeVisible({ timeout: 6_000 });
   await expect(page.locator('.race-broadcast')).toHaveAttribute(
     'data-reduced-motion',
