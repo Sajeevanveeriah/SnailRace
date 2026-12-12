@@ -2,28 +2,27 @@
 
 Run the club fundraiser's projector race, volunteer controls and optional phone participation.
 
-## Work at 5 November 2026
+## Dependency maintenance, 12 December 2026
 
-Source baseline: [main at 1c1837a8](https://github.com/Sajeevanveeriah/SnailRace/commit/1c1837a8f979ee28cf8a1313e9929d33fe340d4e). Use the linked revision to distinguish these changes from later work.
+Baseline: [main at 902a2542](https://github.com/Sajeevanveeriah/SnailRace/commit/902a2542e396e043fa4b603feed96b3814bf794b). Branch: `fix/patch-snailrace-dependencies`.
 
-- One codebase, one profile per club: ready for other clubs (5.7) (#62) ([1c1837a8](https://github.com/Sajeevanveeriah/SnailRace/commit/1c1837a8f979ee28cf8a1313e9929d33fe340d4e), 26 Oct 2026).
-- Upgrade Next.js to 16.4.3 and patch vulnerable dependencies (#61) ([bff67ae2](https://github.com/Sajeevanveeriah/SnailRace/commit/bff67ae2cc8b4a339d5a87dc293923d3321a2c97), 26 Oct 2026).
+- Updated Next.js and its ESLint configuration to 16.5.1. Updated Tailwind CSS and its PostCSS plugin together to 4.3.5, removing `tar` from the lockfile. Updated the affected cross-spawn and minimatch transitive dependencies.
+- All 26 open GitHub advisory ranges matched the baseline. None matched the installed candidate, and the npm audit found no vulnerabilities. Race and donation logic, club data and release workflows are unchanged.
+- The countdown keeps its text and backing opaque while it scales. Chromium measured 5.91:1 white-on-green contrast across seven `GO!` animation frames and no countdown animation with reduced motion enabled.
 
 ## Resume here
 
 Check the operator and projector views together. Use test mode for donations and an isolated race when checking replay and audit behaviour.
 
-GitHub showed no open pull requests or issues at this revision. Check the [work queue](https://github.com/Sajeevanveeriah/SnailRace/pulls) and any local changes before choosing a task.
+Review the patch and verify the hosted check belongs to the revision under review. No hosted checks or deployment were run for this candidate.
 
 ## Files and checks
 
 [README.md](README.md), [docs/20261026-Club-Setup-Guide-Rev00.md](docs/20261026-Club-Setup-Guide-Rev00.md), [docs/20260830-Operator-Runbook-Rev01.md](docs/20260830-Operator-Runbook-Rev01.md), [cloudflare/README.md](cloudflare/README.md).
 
-Local commands declared in [package.json](package.json): `npm run typecheck`, `npm run lint`, `npm run test`. Record the command and result against the revision tested.
+On Windows with Node.js 24.22.3, the clean install, type-check, lint, all 310 unit tests, the in-memory Cloudflare contract probe and the production server build passed. The isolated Pages export produced eight HTML pages and 15 referenced home-page assets under `/SnailRace/`, with no API routes or localhost metadata. No live donations or club orders were used for testing.
 
-Start with [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml) for hosted check definitions. Confirm the run belongs to the commit under review.
-
-At the source revision, GitHub reported success across 4 check or status entries. [View checks](https://github.com/Sajeevanveeriah/SnailRace/commit/1c1837a8f979ee28cf8a1313e9929d33fe340d4e/checks).
+The final production browser run used one worker: 61 passed and seven project-specific cases were skipped as configured. The initial projector click timeout did not recur, and the mobile axe check passed after the countdown contrast fix. Live Stripe, hosted CI and deployed sites were not exercised.
 
 ## Next handoff
 
