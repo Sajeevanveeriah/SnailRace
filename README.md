@@ -479,3 +479,7 @@ this release.
 ## Project handoff
 
 Read the [project handoff](HANDOFF.md) for current work, checks and the next step.
+
+## Dependency maintenance, 24 December 2026
+
+The lockfile pins the patched semver 6.3.2 release for the build tools. Use npm ci to reproduce the build. No race rules, donation handling or audio files changed.

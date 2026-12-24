@@ -2,6 +2,10 @@
 
 Run the club fundraiser's projector race, volunteer controls and optional phone participation.
 
+## 24 December 2026 | Update the build tooling to semver 6.3.2
+
+The lockfile pins the patched semver 6.3.2 release for the build tools. Use npm ci to reproduce the build. No race rules, donation handling or audio files changed. The updated npm lockfiles returned no known vulnerabilities in the 24 December audit.
+
 ## Dependency maintenance, 12 December 2026
 
 Baseline: [main at 902a2542](https://github.com/Sajeevanveeriah/SnailRace/commit/902a2542e396e043fa4b603feed96b3814bf794b). Branch: `fix/patch-snailrace-dependencies`.
