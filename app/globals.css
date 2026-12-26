@@ -429,7 +429,7 @@ body {
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.25s var(--ease-out-expo);
+  transition: background-color 0.25s var(--ease-out-expo), color 0.25s var(--ease-out-expo), border-color 0.25s var(--ease-out-expo), transform 0.25s var(--ease-out-expo);
 }
 .chip-toggle:hover {
   background: color-mix(in srgb, var(--tx) 9%, transparent);
@@ -2395,19 +2395,20 @@ kbd {
 /* ── Show controls: the volunteer's floating next/back bar ────────────── */
 .show-controls {
   position: fixed;
-  bottom: calc(1.1rem + env(safe-area-inset-bottom));
+  bottom: calc(0.65rem + env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
   z-index: 80;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
+  max-width: calc(100vw - 1.5rem);
   border-radius: 999px;
   border: 1px solid var(--hairline);
   background: color-mix(in srgb, var(--card) 88%, transparent);
   backdrop-filter: blur(12px);
   box-shadow: 0 12px 40px rgb(0 0 0 / 0.35);
-  padding: 0.5rem 0.7rem;
+  padding: 0.42rem 0.65rem;
 }
 @media print {
   .pack-controls, .show-controls { display: none !important; }

@@ -133,7 +133,12 @@
   background: rgb(7 17 30 / 0.96);
   box-shadow: 0 14px 36px rgb(0 0 0 / 0.38);
 }
-.show-controls .btn { border-radius: 3px; }
+.show-controls .btn {
+  border-radius: 3px;
+  white-space: nowrap;
+  padding: 0.54em 1.05em;
+  font-size: 0.9rem;
+}
 .show-controls .btn,
 .show-controls kbd { color: var(--broadcast-type); }
 .show-controls .btn-go {

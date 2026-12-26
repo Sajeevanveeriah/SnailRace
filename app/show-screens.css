@@ -50,7 +50,7 @@
 }
 .ss-screen > * { position: relative; z-index: 1; }
 /* The operator's bar sits under the screen, never over the strap: the frame is sized to the height left above it. */
-.ss-screen.ss-has-controls { --u: min(1vw, calc((100dvh - 84px) / 56.25)); padding-bottom: 84px; }
+.ss-screen.ss-has-controls { --u: min(1vw, calc((100dvh - 96px) / 56.25)); padding-bottom: 96px; }
 
 /* Every screen change cross-fades. The screen going off sits on top while it fades. */
 .ss-enter { animation: ss-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -144,12 +144,17 @@
 
 /* ── Welcome ─────────────────────────────────────────────────────────── */
 
-.ss-welcome { grid-template-rows: minmax(calc(var(--u) * 22), 1fr) auto; }
+.ss-welcome {
+  grid-template-rows: minmax(calc(var(--u) * 20), 1fr) auto;
+  padding-top: calc(var(--u) * 1.4);
+  padding-bottom: calc(var(--u) * 1.4);
+  gap: calc(var(--u) * 1.4);
+}
 
 /* The poster, rebuilt in HTML around the illustration so its words are live. */
 .ss-poster {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) auto;
   min-height: 0;
   overflow: hidden;
@@ -158,16 +163,16 @@
   color: color-mix(in srgb, var(--club-primary, #b3141c) 78%, #000);
   box-shadow: 0 calc(var(--u) * 1.2) calc(var(--u) * 3) rgb(0 0 0 / 0.35);
 }
-.ss-poster-text { display: flex; flex-direction: column; justify-content: center; min-height: 0; padding: calc(var(--u) * 1.2) calc(var(--u) * 1.4) calc(var(--u) * 1.2) calc(var(--u) * 3); }
-.ss-poster-club { margin: 0; font-size: calc(var(--u) * 1.6); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
-.ss-poster-tagline { margin: calc(var(--u) * 0.5) 0 0; font-size: calc(var(--u) * 1.6); font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.ss-poster-text { display: flex; flex-direction: column; justify-content: safe center; min-height: 0; padding: calc(var(--u) * 1.1) calc(var(--u) * 1.2) calc(var(--u) * 1.1) calc(var(--u) * 2.6); }
+.ss-poster-club { margin: 0; font-size: calc(var(--u) * 1.6); font-weight: 800; line-height: 1.12; letter-spacing: 0.06em; text-transform: uppercase; }
+.ss-poster-tagline { margin: calc(var(--u) * 0.25) 0 0; font-size: calc(var(--u) * 1.6); font-weight: 700; line-height: 1.12; letter-spacing: 0.16em; text-transform: uppercase; }
 .ss-poster-title {
-  margin: calc(var(--u) * 0.4) 0 0;
-  font-family: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
-  font-size: calc(var(--u) * 5.6);
+  margin: calc(var(--u) * 0.3) 0 0;
+  font-family: var(--font-display);
+  font-size: calc(var(--u) * 4.35);
   font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -0.01em;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
   text-transform: uppercase;
   overflow-wrap: anywhere;
   text-wrap: balance;
@@ -190,18 +195,21 @@
   -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
 }
-.ss-poster-price { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 1.2) calc(var(--u) * 1.6); margin-top: calc(var(--u) * 1.2); }
+.ss-poster-price { display: flex; flex-wrap: nowrap; align-items: center; gap: calc(var(--u) * 1) calc(var(--u) * 1.3); margin-top: calc(var(--u) * 0.85); }
 .ss-price {
-  padding: calc(var(--u) * 0.45) calc(var(--u) * 1.4);
+  padding: calc(var(--u) * 0.38) calc(var(--u) * 1.2);
   background: var(--club-highlight, var(--club-accent, #d8a018));
   color: var(--ss-maroon-deep);
-  font-family: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
-  font-size: calc(var(--u) * 2.6);
+  font-family: var(--font-display);
+  font-size: calc(var(--u) * 2.2);
   font-weight: 900;
+  line-height: 1.08;
   text-transform: uppercase;
-  clip-path: polygon(0 0, 100% 0, calc(100% - calc(var(--u) * 0.8)) 100%, 0 100%);
+  white-space: nowrap;
+  flex-shrink: 0;
+  clip-path: polygon(0 0, 100% 0, calc(100% - calc(var(--u) * 0.7)) 100%, 0 100%);
 }
-.ss-poster-call { font-size: calc(var(--u) * 1.8); font-weight: 800; text-transform: uppercase; line-height: 1.2; }
+.ss-poster-call { font-size: calc(var(--u) * 1.6); font-weight: 800; text-transform: uppercase; line-height: 1.15; }
 .ss-poster-when {
   grid-column: 1 / -1;
   margin: 0;
@@ -532,11 +540,12 @@
  */
 @media (max-width: 600px) {
   .ss-screen, .ss-screen.ss-has-controls { --u: 2.1vw; overflow-y: auto; }
-  .ss-screen.ss-has-controls { padding-bottom: 140px; }
+  .ss-screen.ss-has-controls { padding-bottom: 164px; }
   .ss-body { flex: none; }
   .ss-welcome { grid-template-rows: auto auto; }
   .ss-poster { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; }
   .ss-poster-text { padding: calc(var(--u) * 2.4) calc(var(--u) * 3); }
+  .ss-poster-price { flex-wrap: wrap; }
   /* The same 5:2 window onto the illustration as the projector, so the poster's baked title stays cropped away. */
   .ss-poster-art { aspect-ratio: 5 / 2; }
   .ss-welcome-info { grid-template-columns: minmax(0, 1fr); }
